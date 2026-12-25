@@ -11,7 +11,7 @@
 2. ファイルを一覧する。`model.safetensors` が全体の大部分を占めます
 
    ```bash
-   ls -l models/gpt2
+   ls -lgo models/gpt2
    cat models/gpt2/config.json
    xxd -l 96 models/gpt2/model.safetensors
    ```

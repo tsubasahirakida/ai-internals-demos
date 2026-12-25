@@ -1,5 +1,5 @@
-torch
-transformers
-tiktoken
-safetensors
-peft
+torch==2.16.0
+transformers==5.27.1
+tiktoken==0.14.0
+safetensors==0.8.0
+peft==0.22.0

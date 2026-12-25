@@ -7,8 +7,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
     model = AutoModelForCausalLM.from_pretrained(MODEL_DIR)
 
-    # 重みをファイルから参照したままにせず、メモリに写し直す
-    # (Apple Silicon の Mac では、これがないと Bus error で落ちることがある)
+    # 重みをメモリに写し直す(確認した環境では、これがないと Bus error で落ちた)
     for p in model.parameters():
         p.data = p.data.clone()
 
