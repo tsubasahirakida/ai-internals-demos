@@ -41,7 +41,7 @@ def main() -> None:
     header_size = 8 + read_header(BEFORE)[0]
     diff_header = sum(x != y for x, y in zip(a[:header_size], b[:header_size]))
     diff_data = sum(x != y for x, y in zip(a[header_size:], b[header_size:]))
-    print(f"\n違うバイト: ヘッダー部 {diff_header:,}、数値の部分 {diff_data:,}"
+    print(f"\n違うバイト: ヘッダー部 {diff_header:,}、数値の列 {diff_data:,}"
           f" / {len(a) - header_size:,}")
 
 
