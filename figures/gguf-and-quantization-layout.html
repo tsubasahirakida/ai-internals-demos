@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Hiragino Sans", sans-serif; fill: #111; }
+  .l { font-size: 50px; }
+  .s { font-size: 44px; }
+  .b { font-weight: 700; }
+  .m { font-family: Menlo, monospace; font-size: 54px; white-space: pre; }
+</style>
+<svg width="1600" height="1260" viewBox="0 0 1600 1260">
+  <defs>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#ffe08a"/>
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#b07d00" stroke-width="4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1260" fill="#fff"/>
+
+  <text class="l b" x="30" y="70">SmolLM2 の GGUF（105,454,432 バイト）</text>
+  <text class="s" x="30" y="135">帯の長さは実寸ではない</text>
+
+  <!-- 4つの部分 -->
+  <g stroke="#111" stroke-width="3">
+    <rect x="30" y="210" width="260" height="190" fill="#cfe3ff"/>
+    <rect x="290" y="210" width="380" height="190" fill="#d9f2d0"/>
+    <rect x="670" y="210" width="380" height="190" fill="#f6dcef"/>
+    <rect x="1050" y="210" width="520" height="190" fill="#f1f1f1"/>
+    <rect x="1050" y="210" width="170" height="190" fill="url(#hatch)"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="l b" x="160" y="290">① 先頭</text>
+    <text class="s" x="160" y="358">24 バイト</text>
+    <text class="l b" x="480" y="290">② 設定など</text>
+    <text class="s" x="480" y="358">約 1.77 MB</text>
+    <text class="l b" x="860" y="290">③ 目次</text>
+    <text class="s" x="860" y="358">16,157 バイト</text>
+    <text class="l b" x="1395" y="290">④ 数値の列</text>
+    <text class="s" x="1395" y="358">約 104 MB</text>
+  </g>
+
+  <!-- 位置の目盛り -->
+  <g class="s">
+    <text x="30" y="460">0</text>
+    <text x="290" y="460" text-anchor="middle">24</text>
+    <text x="670" y="460" text-anchor="middle">1,769,787</text>
+    <text x="1050" y="520" text-anchor="middle">1,785,952</text>
+    <text x="1570" y="580" text-anchor="end">斜線：token_embd.weight</text>
+  </g>
+  <path d="M1195 400 L1195 540" stroke="#111" stroke-width="4" fill="none"/>
+
+  <!-- 中身の説明 -->
+  <rect x="30" y="620" width="1540" height="290" fill="#d9f2d0" stroke="#111" stroke-width="3"/>
+  <text class="s b" x="60" y="685">② メタデータ 37 件（キーと値の組）</text>
+  <text class="s" x="60" y="755">設定：llama.block_count = 30 など</text>
+  <text class="s" x="60" y="820">トークナイザー：語彙 49,152 件、結合 48,900 件</text>
+  <text class="s" x="60" y="885">チャットの書式：tokenizer.chat_template</text>
+
+  <rect x="30" y="940" width="1540" height="295" fill="#f6dcef" stroke="#111" stroke-width="3"/>
+  <text class="s b" x="60" y="1005">③ の中の1件（テンソル 272 個分が並ぶ）</text>
+  <text class="s" x="60" y="1075">名前：token_embd.weight</text>
+  <text class="s" x="60" y="1140">形：576 × 49152　型：Q8_0</text>
+  <text class="s" x="60" y="1205">位置：④ の先頭から 0 バイト</text>
+</svg>
+</html>
