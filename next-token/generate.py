@@ -1,12 +1,17 @@
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import (
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    PreTrainedModel,
+    PreTrainedTokenizerBase,
+)
 
 MODEL_DIR = "models/gpt2"
 PROMPT = "The capital of France is"
 MAX_NEW_TOKENS = 20
 
 
-def generate(model, tokenizer, do_sample: bool) -> None:
+def generate(model: PreTrainedModel, tokenizer: PreTrainedTokenizerBase, do_sample: bool) -> None:
     ids = tokenizer(PROMPT, return_tensors="pt")["input_ids"]
     print(PROMPT, end="", flush=True)
 
