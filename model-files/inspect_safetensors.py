@@ -28,14 +28,14 @@ def main() -> None:
     print("wte.weight", header["wte.weight"])
     print()
 
-    # データ部に隙間や重なりがないかを確かめる
+    # 数値の列に隙間や重なりがないかを確かめる
     end = 0
     for _, info in tensors:
         begin, next_end = info["data_offsets"]
         assert begin == end, "隙間か重なりがある"
         end = next_end
 
-    print("データ部の長さ:", end)
+    print("数値の列の長さ:", end)
     print(f"8 + {length} + {end} = {8 + length + end}")
     print("ファイルサイズ:", os.path.getsize(PATH))
 

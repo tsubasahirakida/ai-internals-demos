@@ -16,7 +16,7 @@ def main() -> None:
         tensor_start = data_start + info["data_offsets"][0]
         row_start = tensor_start + TOKEN_ID * columns * 4  # fp32 は1個4バイト
 
-        print("データ部の始まり:", data_start)
+        print("数値の列の始まり:", data_start)
         print("wte.weight の始まり:", tensor_start)
         print(f"ID {TOKEN_ID} の行の始まり: {row_start} (16進で {row_start:x})")
 
