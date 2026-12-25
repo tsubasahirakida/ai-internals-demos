@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; font-family: "Hiragino Sans", sans-serif; fill: #111; }
+  .l { font-size: 38px; }
+  .s { font-size: 34px; }
+  .b { font-weight: 700; }
+  .m { font-family: Menlo, monospace; font-size: 32px; white-space: pre; }
+</style>
+<svg width="1600" height="980" viewBox="0 0 1600 980">
+  <defs>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#ffe08a"/>
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#b07d00" stroke-width="4"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="980" fill="#fff"/>
+
+  <text class="l b" x="30" y="55">model.safetensors（548,105,171 バイト）</text>
+  <text class="s" x="30" y="105">帯の長さは実寸ではない</text>
+
+  <!-- Hello の行 -->
+  <text class="s b" x="1208" y="55" text-anchor="middle">太線：Hello（ID 15496）の行</text>
+  <text class="s" x="1208" y="105" text-anchor="middle">334,827,475 バイト目から 3,072 バイト</text>
+  <path d="M1208 120 L1208 194" stroke="#111" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+
+  <!-- 3つの部分 -->
+  <g stroke="#111" stroke-width="3">
+    <rect x="30" y="200" width="230" height="170" fill="#cfe3ff"/>
+    <rect x="260" y="200" width="380" height="170" fill="#d9f2d0"/>
+    <rect x="640" y="200" width="930" height="170" fill="#f1f1f1"/>
+    <rect x="1124" y="200" width="269" height="170" fill="url(#hatch)"/>
+    <line x1="1208" y1="200" x2="1208" y2="370" stroke-width="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="l b" x="145" y="270">① 長さ</text>
+    <text class="s" x="145" y="322">8 バイト</text>
+    <text class="l b" x="450" y="270">② ヘッダー</text>
+    <text class="s" x="450" y="322">JSON 14,283 バイト</text>
+    <text class="l b" x="882" y="270">③ 数値の列</text>
+    <text class="s" x="882" y="322">548,090,880 バイト</text>
+  </g>
+  <rect x="1246" y="252" width="120" height="66" fill="#fff" stroke="#111" stroke-width="2"/>
+  <text class="s b" x="1306" y="297" text-anchor="middle">wte</text>
+
+  <!-- 位置の目盛り -->
+  <g class="s">
+    <text x="30" y="415">0</text>
+    <text x="260" y="415" text-anchor="middle">8</text>
+    <text x="640" y="415" text-anchor="middle">14,291</text>
+  </g>
+
+  <!-- wte の範囲 -->
+  <path d="M1124 385 L1124 440 L1393 440 L1393 385" stroke="#111" stroke-width="3" fill="none"/>
+  <text class="s" x="1258" y="495" text-anchor="middle">287,223,763 〜 441,613,267</text>
+
+  <!-- JSON の1件 -->
+  <path d="M450 370 L450 578" stroke="#111" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+  <rect x="30" y="590" width="920" height="360" fill="#d9f2d0" stroke="#111" stroke-width="3"/>
+  <text class="l b" x="60" y="650">② の中の1件</text>
+  <text class="m" x="60" y="715">"wte.weight": {</text>
+  <text class="m" x="99" y="765">"dtype": "F32",</text>
+  <text class="m" x="99" y="815">"shape": [50257, 768],</text>
+  <text class="m" x="99" y="865">"data_offsets": [287209472, 441598976]</text>
+  <text class="m" x="60" y="915">}</text>
+
+  <path d="M950 765 L1258 765 L1258 512" stroke="#111" stroke-width="4" stroke-dasharray="16 9" marker-end="url(#arrow)" fill="none"/>
+  <text class="s b" x="980" y="825">data_offsets に</text>
+  <text class="s b" x="980" y="873">14,291 を足した範囲が wte</text>
+</svg>
+</html>
