@@ -1,0 +1,9 @@
+.venv*/
+__pycache__/
+models/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+.DS_Store
