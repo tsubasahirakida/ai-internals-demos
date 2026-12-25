@@ -19,7 +19,7 @@ def main() -> None:
     path = f"{OUT}/surprise.pt"
     torch.save(Surprise(), path)  # 保存の時点では print は実行されない
 
-    print("--- ファイルの中の命令")
+    print("--- pickle の命令")
     pickletools.dis(pickle.dumps(Surprise(), protocol=2))
 
     print("--- pickle.loads で読む")

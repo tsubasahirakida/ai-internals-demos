@@ -33,7 +33,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stop-at", type=int, default=STEPS)
     parser.add_argument("--resume", help="再開するチェックポイントのフォルダ")
-    parser.add_argument("--weights-only", action="store_true", help="重みだけで再開する")
+    parser.add_argument("--skip-optimizer", action="store_true",
+                        help="再開のとき optimizer.pt を読まない")
     args = parser.parse_args()
 
     tokenizer = AutoTokenizer.from_pretrained("models/gpt2")
@@ -57,7 +58,7 @@ def main() -> None:
         with open(os.path.join(args.resume, "state.json")) as f:
             start = json.load(f)["step"]
         torch.set_rng_state(torch.load(os.path.join(args.resume, "rng_state.pth")))
-        if not args.weights_only:
+        if not args.skip_optimizer:
             optimizer.load_state_dict(torch.load(os.path.join(args.resume, "optimizer.pt")))
         print(f"step {start} から再開")
 
